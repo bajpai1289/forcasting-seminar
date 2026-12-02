@@ -4,3 +4,4 @@
 /data
 /air_temp_data_example
 /wind_data_example
+__pycache__

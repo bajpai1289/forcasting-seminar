@@ -1,0 +1,11 @@
+{
+  "selected": {
+    "demand": "weather_ridge",
+    "res_demand": "weather_ridge",
+    "temperature": "ensemble",
+    "wind": "ensemble"
+  },
+  "development_end": "2026-09-30",
+  "validation_end": "2026-11-18",
+  "note": "Energy uses a fixed rolling six-completed-week selection rule, requiring 2% improvement over the actual week3 method. Weather additionally checks two saved issue-time ensembles. Retrospective evidence, not an untouched test."
+}

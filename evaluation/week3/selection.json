@@ -1,0 +1,10 @@
+{
+  "chosen": {
+    "demand": "week2",
+    "res_demand": "calibrated_week2"
+  },
+  "selected_through": "2026-09-30",
+  "evaluated_through": "2026-11-11",
+  "energy_availability_lag_hours": 24,
+  "limitations": "Revised observation vintages; assumed availability lag. Most validation weeks were inspected in prior work."
+}
