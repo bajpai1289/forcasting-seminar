@@ -72,7 +72,7 @@ def predict(history, times, target, method):
         clock = history.timestamp.dt.tz_convert(zone)
         result = []
         for time in times.tz_convert(zone):
-            sample = history.loc[(clock.dt.dayofweek == time.dayofweek) & (clock.dt.hour == time.hour), target].tail(20)
+            sample = history.loc[(clock.dt.dayofweek == time.dayofweek) & (clock.dt.hour == time.hour), target].tail(8)
             if len(sample) < 5:
                 raise ValueError(f'Insufficient matching history for {target}: {len(sample)}')
             result.append(np.quantile(sample, Q, method='linear'))
@@ -111,7 +111,10 @@ def fetch_ensemble(times):
         values = frame.reindex(times)[members].to_numpy(dtype=float)
         if not np.isfinite(values).all():
             raise ValueError(f'Missing ensemble forecasts for {target}')
-        result[target] = np.quantile(values, Q, axis=1, method='linear').T
+        q = np.quantile(values, Q, axis=1, method='linear').T
+        med = q[:, [2]]
+        q = med + 1.3 * (q - med)
+        result[target] = np.maximum(q, 0) if target == 'wind' else q
     return result
 
 
